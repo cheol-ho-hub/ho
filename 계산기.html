@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CASIO fx-350MS 스마트 핑크 에디션</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts for Lovely Rounded Styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      position: fixed;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      background-color: #12131a;
+      color: #374151;
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* 카시오 핑크 에디션 전용 LCD 스크린 감성 */
+    .casio-lcd {
+      background-color: #aebdb3;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(255, 255, 255, 0.4);
+      border: 5px solid #e2b3be;
+    }
+
+    /* LCD 글꼴 스타일 */
+    .lcd-text {
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      color: #232c28;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.15);
+    }
+
+    /* 입체감이 살아있는 동글동글한 물리버튼 그림자 피드백 */
+    .casio-btn {
+      position: relative;
+      transition: all 0.05s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 흰색 버튼 전용 (숫자, 일반 연산용) */
+    .btn-white {
+      background-color: #ffffff;
+      color: #5c5254;
+      box-shadow: 0 3px 0px #e1b2bc, 0 4px 6px rgba(162, 82, 98, 0.15);
+    }
+    .btn-white:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0px #e1b2bc, 0 2px 2px rgba(162, 82, 98, 0.1);
+    }
+
+    /* 더스티 로즈 버튼 전용 (기능 키, DEL, AC, SHIFT 등) */
+    .btn-rose {
+      background-color: #d27e8f;
+      color: #ffffff;
+      box-shadow: 0 3px 0px #9f5462, 0 4px 6px rgba(0, 0, 0, 0.15);
+    }
+    .btn-rose:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0px #9f5462, 0 2px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    /* SHIFT가 활성화되었을 때 주황색 글로우 및 액티브 효과 */
+    .shift-active {
+      background-color: #ea580c !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 10px rgba(234, 88, 12, 0.5), 0 3px 0px #9a3412 !important;
+    }
+
+    /* ALPHA가 활성화되었을 때 진분홍 글로우 및 액티브 효과 */
+    .alpha-active {
+      background-color: #be185d !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 10px rgba(190, 24, 93, 0.5), 0 3px 0px #831843 !important;
+    }
+
+    /* 기능 설명 라벨 폰트 색상 최적화 */
+    .shift-label {
+      color: #ca5a07; /* 주황색 톤 */
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .alpha-label {
+      color: #b91c1c; /* 다크 마젠타 톤 */
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .normal-label {
+      color: #5c5254;
+      font-size: 8.5px;
+      font-weight: 600;
+    }
+
+    /* 4방향 D-Pad 입체 서클 */
+    .dpad-container {
+      background: radial-gradient(circle, #f7d6de 0%, #e8a7b5 80%);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.6), 0 4px 6px rgba(162, 82, 98, 0.3);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-center items-center h-full p-2">
+
+  <!-- 핑크 에디션 전체 하우징 외관 프레임 -->
+  <div class="w-full max-w-[375px] bg-[#f7d2db] rounded-[2.5rem] border-[8px] border-[#eaa9b8] p-4 shadow-[0_20px_40px_rgba(162,82,98,0.3)] flex flex-col justify-between h-full max-h-[812px] relative overflow-hidden">
+    
+    <!-- 1. CASIO 로고 및 모델명 (화사한 파스텔 무드 전개) -->
+    <div class="flex justify-between items-center px-1.5 pt-1 pb-2 z-10">
+      <div class="flex flex-col">
+        <span class="text-[#b96c7c] font-black text-xl tracking-wider italic">CASIO</span>
+        <span class="text-[7px] text-[#cf95a1] tracking-widest uppercase font-bold -mt-1">Natural v.p.a.m.</span>
+      </div>
+      <div class="text-right flex flex-col items-end">
+        <span class="text-[#a85f6e] font-extrabold text-[9px] tracking-tight bg-[#fae3e7] px-2 py-0.5 rounded-full border border-[#f5ccd5]">fx-350MS</span>
+        <span class="text-[6px] text-[#ca5a07] font-black tracking-widest uppercase mt-0.5">PASTEL PINK EDITION</span>
+      </div>
+    </div>
+
+    <!-- 2. 녹회색 도트 매트릭스 LCD 디스플레이 -->
+    <div class="casio-lcd rounded-2xl p-3 flex flex-col justify-between h-28 relative z-10 mb-2">
+      
+      <!-- 상단 기호 인디케이터 심볼 바 -->
+      <div class="flex justify-between items-center w-full text-[8px] lcd-text opacity-80 border-b border-[#92a197]/40 pb-0.5">
+        <div class="flex space-x-2 font-bold">
+          <span id="ind-shift" class="opacity-10 transition-opacity">S</span>
+          <span id="ind-alpha" class="opacity-10 transition-opacity">A</span>
+          <span id="ind-m" class="opacity-10 transition-opacity">M</span>
+        </div>
+        <div class="flex space-x-1.5 font-bold">
+          <span id="ind-deg" class="font-black text-[9px]">D</span>
+          <span id="ind-rad" class="opacity-10">R</span>
+          <span id="ind-grad" class="opacity-10">G</span>
+          <span class="opacity-75">MATH</span>
+        </div>
+      </div>
+
+      <!-- 메인 수식 입력줄 (Scrollable) -->
+      <div id="lcd-formula" class="w-full text-left lcd-text text-lg font-bold tracking-wide mt-1 overflow-x-auto whitespace-nowrap no-scrollbar h-8 flex items-center pr-1"></div>
+
+      <!-- 결과값 출력줄 (오른쪽 정렬) -->
+      <div id="lcd-result" class="w-full text-right lcd-text text-2xl font-black tracking-normal h-8 flex items-end justify-end overflow-x-auto no-scrollbar">0</div>
+      
+      <!-- 상태 피드백 알림바 -->
+      <span id="lcd-status" class="absolute left-3 bottom-1.5 text-[7px] lcd-text font-bold uppercase tracking-widest opacity-60">READY</span>
+    </div>
+
+    <!-- 3. 서브 제어 기능 키 및 D-Pad 영역 (더스티 로즈 핑크) -->
+    <div class="grid grid-cols-3 gap-1 items-center mb-2 px-1 relative z-10">
+      
+      <!-- SHIFT & ALPHA 조작 키 -->
+      <div class="flex flex-col space-y-2">
+        <!-- SHIFT -->
+        <div class="flex flex-col items-center">
+          <span class="shift-label mb-0.5">SHIFT</span>
+          <button id="btn-shift" class="casio-btn btn-rose w-12 h-7 rounded-full text-[9px] font-black"></button>
+        </div>
+        <!-- ALPHA -->
+        <div class="flex flex-col items-center">
+          <span class="alpha-label mb-0.5">ALPHA</span>
+          <button id="btn-alpha" class="casio-btn btn-rose w-12 h-7 rounded-full text-[9px] font-black"></button>
+        </div>
+      </div>
+
+      <!-- 가운데: 서클형 4방향 Replay D-Pad 컨트롤러 -->
+      <div class="flex justify-center">
+        <div class="dpad-container w-24 h-24 rounded-full relative flex items-center justify-center border-2 border-[#e3a1af]">
+          <!-- 상 -->
+          <button id="dpad-up" class="absolute top-1 w-8 h-6 flex items-center justify-center text-[#aa5c6d] hover:text-[#7f3947] active:scale-90"><i class="fa-solid fa-caret-up text-md"></i></button>
+          <!-- 하 -->
+          <button id="dpad-down" class="absolute bottom-1 w-8 h-6 flex items-center justify-center text-[#aa5c6d] hover:text-[#7f3947] active:scale-90"><i class="fa-solid fa-caret-down text-md"></i></button>
+          <!-- 좌 -->
+          <button id="dpad-left" class="absolute left-1 w-6 h-8 flex items-center justify-center text-[#aa5c6d] hover:text-[#7f3947] active:scale-90"><i class="fa-solid fa-caret-left text-md"></i></button>
+          <!-- 우 -->
+          <button id="dpad-right" class="absolute right-1 w-6 h-8 flex items-center justify-center text-[#aa5c6d] hover:text-[#7f3947] active:scale-90"><i class="fa-solid fa-caret-right text-md"></i></button>
+          
+          <!-- REPLAY 엠블럼 -->
+          <div class="w-10 h-10 bg-[#f7d2db] rounded-full border border-[#e3a1af] flex items-center justify-center shadow-inner">
+            <span class="text-[7px] text-[#aa5c6d] font-extrabold font-sans">REPLAY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: MODE & ON 키 -->
+      <div class="flex flex-col space-y-2 items-end">
+        <!-- MODE/SETUP -->
+        <div class="flex flex-col items-center">
+          <div class="flex space-x-1">
+            <span class="shift-label">CLR</span>
+          </div>
+          <button id="btn-menu" class="casio-btn btn-rose w-12 h-7 rounded-full text-[7px] font-black flex justify-center items-center">
+            <span>MODE</span>
+          </button>
+        </div>
+        <!-- ON 전원 -->
+        <div class="flex flex-col items-center">
+          <span class="alpha-label mb-0.5">ON</span>
+          <button id="btn-on" class="casio-btn btn-rose w-12 h-7 rounded-full text-[8px] font-black">ON</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. 공학 기능 및 학술 입력 키패드 (화사한 파스텔 배색) -->
+    <div class="grid grid-cols-6 gap-x-1.5 gap-y-2 mb-2 px-1 relative z-10">
+      
+      <!-- Key 1: x! / x^-1 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">x!</span>
+        <button onclick="handleKey('x^-1')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">x<sup>-1</sup></button>
+      </div>
+
+      <!-- Key 2: 분수 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">d/c</span>
+        <button onclick="handleKey('fraction')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">■/□</button>
+      </div>
+
+      <!-- Key 3: 루트 루트 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label"><sup>3</sup>√</span>
+        <button onclick="handleKey('√')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">√■</button>
+      </div>
+
+      <!-- Key 4: 제곱 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label"><sup>3</sup></span>
+        <button onclick="handleKey('x^2')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">x<sup>2</sup></button>
+      </div>
+
+      <!-- Key 5: 거듭제곱 지수 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label"><sup>x</sup>√■</span>
+        <button onclick="handleKey('x^y')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">x<sup>■</sup></button>
+      </div>
+
+      <!-- Key 6: 상용로그 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">10<sup>x</sup></span>
+        <button onclick="handleKey('log')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">log</button>
+      </div>
+
+      <!-- Key 7: 자연로그 ln -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">e<sup>x</sup></span>
+        <button onclick="handleKey('ln')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">ln</button>
+      </div>
+
+      <!-- Key 8: 삼각함수 sin -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">sin<sup>-1</sup></span>
+        <button onclick="handleKey('sin')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">sin</button>
+      </div>
+
+      <!-- Key 9: 삼각함수 cos -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">cos<sup>-1</sup></span>
+        <button onclick="handleKey('cos')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">cos</button>
+      </div>
+
+      <!-- Key 10: 삼각함수 tan -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">tan<sup>-1</sup></span>
+        <button onclick="handleKey('tan')" class="casio-btn btn-white w-full h-7 rounded-lg text-[9px] font-bold">tan</button>
+      </div>
+
+      <!-- Key 11: 도분초 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">←</span>
+        <button onclick="handleKey('deg_min_sec')" class="casio-btn btn-white w-full h-7 rounded-lg text-[8px] font-bold">° ' "</button>
+      </div>
+
+      <!-- Key 12: 괄호 열기 ( -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">%</span>
+        <button onclick="handleKey('(')" class="casio-btn btn-white w-full h-7 rounded-lg text-[10px] font-bold">(</button>
+      </div>
+
+      <!-- Key 13: 괄호 닫기 ) -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">x</span>
+        <button onclick="handleKey(')')" class="casio-btn btn-white w-full h-7 rounded-lg text-[10px] font-bold">)</button>
+      </div>
+
+      <!-- Key 14: 메모리 누적 M+ -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">M-</span>
+        <button onclick="handleKey('M+')" class="casio-btn btn-white w-full h-7 rounded-lg text-rose-500 text-[8px] font-bold">M+</button>
+      </div>
+
+      <!-- Key 15: 파이 π -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">DRG▶</span>
+        <button onclick="handleKey('pi')" class="casio-btn btn-white w-full h-7 rounded-lg text-amber-600 text-[9px] font-bold">π</button>
+      </div>
+
+      <!-- Key 16: 자연상수 e -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">i</span>
+        <button onclick="handleKey('const_e')" class="casio-btn btn-white w-full h-7 rounded-lg text-rose-600 text-[9px] font-bold">e</button>
+      </div>
+
+      <!-- Key 17: D/R 퀵 체인지 -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">UNIT</span>
+        <button id="quick-drg" class="casio-btn btn-white w-full h-7 rounded-lg text-emerald-600 text-[8px] font-bold">D/R</button>
+      </div>
+
+      <!-- Key 18: 분수/소수 변환 S-D -->
+      <div class="flex flex-col items-center">
+        <span class="shift-label">a/b</span>
+        <button onclick="handleKey('sd')" class="casio-btn btn-white w-full h-7 rounded-lg text-[8px] font-bold">S⇔D</button>
+      </div>
+
+    </div>
+
+    <!-- 5. 기본 산술 숫자 패널 (동글동글 대형 실루엣 흰색 & 로즈 키) -->
+    <div class="grid grid-cols-5 gap-2 px-1 pb-1 relative z-10">
+      
+      <!-- 1열 숫자라인 -->
+      <button onclick="handleKey('7')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">7</button>
+      <button onclick="handleKey('8')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">8</button>
+      <button onclick="handleKey('9')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">9</button>
+      <button onclick="handleKey('DEL')" class="casio-btn btn-rose col-span-1 h-12 text-white text-xs font-black rounded-2xl">DEL</button>
+      <button onclick="handleKey('AC')" class="casio-btn btn-rose col-span-1 h-12 text-white text-xs font-black rounded-2xl">AC</button>
+
+      <!-- 2열 숫자라인 -->
+      <button onclick="handleKey('4')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">4</button>
+      <button onclick="handleKey('5')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">5</button>
+      <button onclick="handleKey('6')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">6</button>
+      <button onclick="handleKey('*')" class="casio-btn btn-white col-span-1 h-12 text-[#a36371] text-lg font-extrabold rounded-2xl">×</button>
+      <button onclick="handleKey('/')" class="casio-btn btn-white col-span-1 h-12 text-[#a36371] text-lg font-extrabold rounded-2xl">÷</button>
+
+      <!-- 3열 숫자라인 -->
+      <button onclick="handleKey('1')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">1</button>
+      <button onclick="handleKey('2')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">2</button>
+      <button onclick="handleKey('3')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">3</button>
+      <button onclick="handleKey('+')" class="casio-btn btn-white col-span-1 h-12 text-[#a36371] text-lg font-extrabold rounded-2xl">+</button>
+      <button onclick="handleKey('-')" class="casio-btn btn-white col-span-1 h-12 text-[#a36371] text-lg font-extrabold rounded-2xl">−</button>
+
+      <!-- 4열 숫자라인 -->
+      <button onclick="handleKey('0')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-lg font-extrabold rounded-2xl">0</button>
+      <button onclick="handleKey('.')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-xl font-extrabold rounded-2xl">.</button>
+      <button onclick="handleKey('EXP')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-[9px] font-extrabold rounded-2xl">×10<sup>x</sup></button>
+      <button onclick="handleKey('ANS')" class="casio-btn btn-white col-span-1 h-12 text-[#5c5254] text-xs font-black rounded-2xl">Ans</button>
+      <button onclick="handleKey('EQUAL')" class="casio-btn btn-rose col-span-1 h-12 text-white text-lg font-extrabold rounded-2xl">=</button>
+
+    </div>
+
+  </div>
+
+  <script>
+    // --- 웹 오디오 기계식 틱틱거리는 소리 시뮬레이터 ---
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTickSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new AudioCtx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        
+        // 부드럽게 딸깍거리는 소리 주파수 튜닝
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(950, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.04);
+        
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {
+        console.log('Audio Context Error', e);
+      }
+    }
+
+    // 터치 진동 피드백
+    function triggerHaptic(duration = 15) {
+      if (navigator.vibrate) {
+        navigator.vibrate(duration);
+      }
+    }
+
+    // --- 수식 연산 및 기능 플래그 상태 저장 기전 ---
+    let shiftMode = false;
+    let alphaMode = false;
+    let mMemory = 0;
+    let lastAns = 0;
+    let isDegree = true;
+
+    // 수식 입력 데이터 보존용 이중 버퍼 배열
+    let rawFormulaArray = [];       
+    let displayFormulaArray = [];   
+
+    // DOM 캐싱
+    const indShift = document.getElementById('ind-shift');
+    const indAlpha = document.getElementById('ind-alpha');
+    const indM = document.getElementById('ind-m');
+    const indDeg = document.getElementById('ind-deg');
+    const indRad = document.getElementById('ind-rad');
+    
+    const lcdFormula = document.getElementById('lcd-formula');
+    const lcdResult = document.getElementById('lcd-result');
+    const lcdStatus = document.getElementById('lcd-status');
+
+    const btnShift = document.getElementById('btn-shift');
+    const btnAlpha = document.getElementById('btn-alpha');
+    const quickDrg = document.getElementById('quick-drg');
+
+    // --- SHIFT / ALPHA 상태 관리 트리거 ---
+    function toggleShift() {
+      playTickSound();
+      triggerHaptic(12);
+      
+      shiftMode = !shiftMode;
+      alphaMode = false;
+      updateIndicators();
+    }
+
+    function toggleAlpha() {
+      playTickSound();
+      triggerHaptic(12);
+      
+      alphaMode = !alphaMode;
+      shiftMode = false;
+      updateIndicators();
+    }
+
+    function resetModifiers() {
+      shiftMode = false;
+      alphaMode = false;
+      updateIndicators();
+    }
+
+    function updateIndicators() {
+      // SHIFT 인디케이터 심볼 켜기
+      if (shiftMode) {
+        indShift.classList.remove('opacity-10');
+        indShift.classList.add('opacity-100', 'font-black');
+        btnShift.classList.add('shift-active');
+      } else {
+        indShift.classList.add('opacity-10');
+        indShift.classList.remove('opacity-100', 'font-black');
+        btnShift.classList.remove('shift-active');
+      }
+
+      // ALPHA 인디케이터 심볼 켜기
+      if (alphaMode) {
+        indAlpha.classList.remove('opacity-10');
+        indAlpha.classList.add('opacity-100', 'font-black');
+        btnAlpha.classList.add('alpha-active');
+      } else {
+        indAlpha.classList.add('opacity-10');
+        indAlpha.classList.remove('opacity-100', 'font-black');
+        btnAlpha.classList.remove('alpha-active');
+      }
+
+      // MEMORY 유무 감지
+      if (mMemory !== 0) {
+        indM.classList.remove('opacity-10');
+      } else {
+        indM.classList.add('opacity-10');
+      }
+
+      // DEG vs RAD
+      if (isDegree) {
+        indDeg.classList.remove('opacity-10');
+        indRad.classList.add('opacity-10');
+      } else {
+        indDeg.classList.add('opacity-10');
+        indRad.classList.remove('opacity-10');
+      }
+    }
+
+    // DEG/RAD 빠른 스위칭 퀵토글
+    quickDrg.addEventListener('click', () => {
+      playTickSound();
+      triggerHaptic(10);
+      isDegree = !isDegree;
+      updateIndicators();
+    });
+
+    btnShift.addEventListener('click', toggleShift);
+    btnAlpha.addEventListener('click', toggleAlpha);
+
+    // --- LCD 화면 수식 가공 출력 기전 ---
+    function updateLcdDisplay() {
+      if (displayFormulaArray.length === 0) {
+        lcdFormula.innerHTML = "";
+      } else {
+        // 실제 카시오 LCD 전용 입력 커서 깜빡임 디테일 보강
+        lcdFormula.innerHTML = displayFormulaArray.join('') + `<span class="animate-pulse font-light text-[#232c28]">_</span>`;
+      }
+      lcdFormula.scrollLeft = lcdFormula.scrollWidth;
+    }
+
+    // 키 입력 매트릭스 캡처 분배기
+    function handleKey(keyType) {
+      playTickSound();
+      triggerHaptic(10);
+
+      const isShift = shiftMode;
+      const isAlpha = alphaMode;
+
+      // 조작 제어 키 1회 입력 시 플래그 리셋 조치
+      resetModifiers();
+
+      lcdStatus.textContent = "SOLVING...";
+
+      switch (keyType) {
+        case 'AC':
+          rawFormulaArray = [];
+          displayFormulaArray = [];
+          lcdResult.textContent = "0";
+          lcdStatus.textContent = "READY";
+          updateLcdDisplay();
+          break;
+
+        case 'DEL':
+          if (rawFormulaArray.length > 0) {
+            rawFormulaArray.pop();
+            displayFormulaArray.pop();
+          }
+          lcdStatus.textContent = "EDIT";
+          updateLcdDisplay();
+          break;
+
+        case 'EQUAL':
+          calculateResult();
+          break;
+
+        case 'sin':
+          if (isShift) {
+            pushToken('Math.asin(', 'sin⁻¹(');
+          } else {
+            pushToken('Math.sin(', 'sin(');
+          }
+          break;
+
+        case 'cos':
+          if (isShift) {
+            pushToken('Math.acos(', 'cos⁻¹(');
+          } else {
+            pushToken('Math.cos(', 'cos(');
+          }
+          break;
+
+        case 'tan':
+          if (isShift) {
+            pushToken('Math.atan(', 'tan⁻¹(');
+          } else {
+            pushToken('Math.tan(', 'tan(');
+          }
+          break;
+
+        case 'log':
+          if (isShift) {
+            pushToken('10**', '10^');
+          } else {
+            pushToken('Math.log10(', 'log10(');
+          }
+          break;
+
+        case 'ln':
+          if (isShift) {
+            pushToken('Math.E**', 'e^');
+          } else {
+            pushToken('Math.log(', 'ln(');
+          }
+          break;
+
+        case '√':
+          if (isShift) {
+            pushToken('**(1/3)', '³√');
+          } else {
+            pushToken('Math.sqrt(', '√( ');
+          }
+          break;
+
+        case 'fraction':
+          pushToken('/', '/');
+          break;
+
+        case 'x^2':
+          pushToken('**2', '²');
+          break;
+
+        case 'x^y':
+          pushToken('**', '^');
+          break;
+
+        case 'x^-1':
+          if (isShift) {
+            pushToken('!', '!');
+          } else {
+            pushToken('**-1', '⁻¹');
+          }
+          break;
+
+        case 'pi':
+          pushToken('Math.PI', 'π');
+          break;
+
+        case 'const_e':
+          pushToken('Math.E', 'e');
+          break;
+
+        case 'M+':
+          executeMemoryAddition();
+          break;
+
+        case 'sd':
+          toggleDecimalFormat();
+          break;
+
+        case 'deg_min_sec':
+          pushToken('°', '°');
+          break;
+
+        case 'ANS':
+          pushToken(lastAns.toString(), 'Ans');
+          break;
+
+        case 'EXP':
+          pushToken('*10**', 'e');
+          break;
+
+        default:
+          let disp = keyType;
+          if (keyType === '*') disp = '×';
+          if (keyType === '/') disp = '÷';
+          if (keyType === '-') disp = '−';
+          
+          pushToken(keyType, disp);
+          break;
+      }
+    }
+
+    function pushToken(raw, disp) {
+      rawFormulaArray.push(raw);
+      displayFormulaArray.push(disp);
+      updateLcdDisplay();
+    }
+
+    // --- 수식 연산 분석 코어 엔진 ---
+    function calculateResult() {
+      try {
+        if (rawFormulaArray.length === 0) {
+          lcdResult.textContent = "0";
+          lcdStatus.textContent = "READY";
+          return;
+        }
+
+        let evalString = rawFormulaArray.join('');
+
+        // 1. 삼각함수 단위 DEG / RAD 라디안 보정 배율 적용
+        const angleMultiplier = isDegree ? '(Math.PI/180)' : '1';
+        
+        evalString = evalString.replace(/Math\.sin\(/g, `Math.sin(${angleMultiplier}*`);
+        evalString = evalString.replace(/Math\.cos\(/g, `Math.cos(${angleMultiplier}*`);
+        evalString = evalString.replace(/Math\.tan\(/g, `Math.tan(${angleMultiplier}*`);
+
+        evalString = evalString.replace(/Math\.asin\(/g, `(1/${angleMultiplier})*Math.asin(`);
+        evalString = evalString.replace(/Math\.acos\(/g, `(1/${angleMultiplier})*Math.acos(`);
+        evalString = evalString.replace(/Math\.atan\(/g, `(1/${angleMultiplier})*Math.atan(`);
+
+        // 2. 팩토리얼 후위식 치환 연산
+        evalString = evalString.replace(/(\d+)!/g, (match, num) => {
+          let n = parseInt(num);
+          if (n > 150) return 'Infinity';
+          let r = 1;
+          for (let i = 2; i <= n; i++) r *= i;
+          return r;
+        });
+
+        // 3. 곱셈 부호 생략형 정규 변환 룰링
+        evalString = evalString.replace(/(\d+)\(/g, '$1*(');
+        evalString = evalString.replace(/\)(\d+)/g, ')*$1');
+
+        // 4. 수식 연산 수행
+        const finalCalculated = new Function(`return ${evalString}`)();
+
+        if (isNaN(finalCalculated) || finalCalculated === undefined) {
+          throw new Error("Syntax Error");
+        }
+
+        // 결과 소수 자릿수 정밀 제한 가공
+        let formattedValue = finalCalculated;
+        if (typeof finalCalculated === 'number' && !Number.isInteger(finalCalculated)) {
+          formattedValue = parseFloat(finalCalculated.toFixed(10));
+        }
+
+        lcdResult.textContent = formattedValue.toString();
+        lastAns = finalCalculated; 
+        
+        lcdStatus.textContent = "COMPLETED";
+        triggerHaptic(25);
+
+      } catch (err) {
+        lcdResult.textContent = "Syntax ERROR";
+        lcdStatus.textContent = "ERR: [AC] CANCEL";
+        triggerHaptic([60, 40]);
+        console.error("CASIO Parse Error:", err);
+      }
+    }
+
+    // M+ 메모리 기능 구현
+    function executeMemoryAddition() {
+      try {
+        if (rawFormulaArray.length === 0) return;
+        let evalString = rawFormulaArray.join('');
+        const evaluated = new Function(`return ${evalString}`)();
+        
+        if (!isNaN(evaluated) && evaluated !== undefined) {
+          mMemory += evaluated;
+          lcdResult.textContent = "M = " + mMemory;
+          lcdStatus.textContent = "M-STORED";
+          updateIndicators();
+        }
+      } catch (e) {
+        lcdResult.textContent = "Memory ERROR";
+      }
+    }
+
+    // 분수/소수 토글 변환기 (S-D 구현)
+    let isDecimalToggle = false;
+    function toggleDecimalFormat() {
+      const currentValText = lcdResult.textContent;
+      if (currentValText === "Syntax ERROR" || currentValText === "0" || currentValText === "") return;
+
+      const currentVal = parseFloat(currentValText);
+      if (isNaN(currentVal)) return;
+
+      if (!isDecimalToggle) {
+        const denominator = 1000;
+        const numerator = Math.round(currentVal * denominator);
+        const gcdVal = gcd(numerator, denominator);
+        
+        const finalNumerator = numerator / gcdVal;
+        const finalDenominator = denominator / gcdVal;
+
+        if (finalDenominator !== 1 && finalDenominator < 5000) {
+          lcdResult.textContent = `${finalNumerator}/${finalDenominator}`;
+        }
+        isDecimalToggle = true;
+      } else {
+        lcdResult.textContent = lastAns.toFixed(5).replace(/\.?0+$/, "");
+        isDecimalToggle = false;
+      }
+    }
+
+    function gcd(a, b) {
+      return b ? gcd(b, a % b) : a;
+    }
+
+    // D-Pad 크롬 방향 버튼 핸들링 더미 효과
+    const dpadKeys = ['dpad-up', 'dpad-down', 'dpad-left', 'dpad-right'];
+    dpadKeys.forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        playTickSound();
+        triggerHaptic(8);
+        lcdStatus.textContent = "REPLAY SCROLL";
+      });
+    });
+
+    // ON 키를 통한 리셋 전원 제어
+    document.getElementById('btn-on').addEventListener('click', () => {
+      playTickSound();
+      triggerHaptic(40);
+      rawFormulaArray = [];
+      displayFormulaArray = [];
+      lcdFormula.innerHTML = "";
+      lcdResult.textContent = "0";
+      lcdStatus.textContent = "CASIO INITIALIZED";
+      resetModifiers();
+    });
+
+    // 모바일 터치식 오버 더블 줌 전면 방지
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+  </script>
+</body>
+</html>
+
+
